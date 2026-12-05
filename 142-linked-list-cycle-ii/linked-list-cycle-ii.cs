@@ -9,32 +9,18 @@
  *     }
  * }
  */
-
-
 public class Solution {
     public ListNode DetectCycle(ListNode head) {
-        if (head is null || head.next is null)
-           return null;
-        
-        ListNode slow = head;
-        ListNode fast = head;
+        HashSet<ListNode> seen = new();
+        ListNode curr = head;
 
-        while (fast!=null && fast.next!=null)
+        while (curr != null)
         {
-            slow = slow.next;
-            fast = fast.next.next;
+            if (seen.Contains(curr))
+               return curr;
 
-            if (slow == fast)
-            {
-                slow = head;
-                while (slow != fast)
-                {
-                    slow = slow.next;
-                    fast = fast.next;
-                }
-
-                return slow;
-            }
+            seen.Add(curr);
+            curr = curr.next;
         }
 
         return null;
